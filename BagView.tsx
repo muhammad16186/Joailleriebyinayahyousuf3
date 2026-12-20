@@ -492,7 +492,7 @@ export function BagView({
   }
 
   return (
-    <div className="grid lg:grid-cols-12 gap-6 items-start">
+    <div className="order-section grid lg:grid-cols-12 gap-6 items-start">
       {/* Items & Order Summary Column */}
       <div className="lg:col-span-6 space-y-4">
         {/* Free shipping progress */}

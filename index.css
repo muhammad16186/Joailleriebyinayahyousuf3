@@ -22,6 +22,11 @@
     overflow-x: hidden;
   }
 
+  #root {
+    width: 100%;
+    min-width: 0;
+  }
+
   button,
   a {
     -webkit-tap-highlight-color: transparent;
@@ -83,6 +88,25 @@
 
 .animate-fade-in {
   animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.order-section,
+.order-section * {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.order-section > *,
+.order-section input,
+.order-section select,
+.order-section textarea {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .order-section .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media print {
