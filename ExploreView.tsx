@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Heart, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
-import { PRODUCTS } from '../data/catalog';
-import { Product, ProductCategory } from '../types';
-import { formatPKR } from '../utils/bundles';
+import { PRODUCTS } from './catalog';
+import { Product, ProductCategory } from './types';
+import { formatPKR } from './bundles';
 import { ProductImage } from './ProductImage';
 
 interface ExploreViewProps {

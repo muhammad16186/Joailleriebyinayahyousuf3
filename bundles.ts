@@ -1,5 +1,5 @@
-import { BRAND_INFO, PRODUCTS } from '../data/catalog';
-import type { CartItem } from '../types';
+import { BRAND_INFO, PRODUCTS } from './catalog';
+import type { CartItem } from './types';
 
 export interface CartTotals {
   itemCount: number;

@@ -1,5 +1,6 @@
-import { BRAND_INFO, PRODUCTS } from '../data/catalog';
-import type { PlacedOrder } from '../types';
+import { BRAND_INFO, PRODUCTS } from './catalog';
+import { assetUrl } from './assetUrl';
+import type { PlacedOrder } from './types';
 import { formatPKR } from './bundles';
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
@@ -93,7 +94,7 @@ export async function downloadReceiptPng(order: PlacedOrder): Promise<void> {
   const scale = 2;
 
   // Preload brand logo and all product photos
-  const logoImg = await loadImage(BRAND_INFO.logoImage);
+  const logoImg = await loadImage(assetUrl(BRAND_INFO.logoImage));
   const itemImages = await Promise.all(
     order.items.map((item) => {
       const src = item.image || productMap.get(item.productId)?.image || '';

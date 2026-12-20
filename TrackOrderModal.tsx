@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Download, ExternalLink, MessageCircle, PackageCheck, X } from 'lucide-react';
-import { BRAND_INFO } from '../data/catalog';
-import { PlacedOrder } from '../types';
-import { formatPKR } from '../utils/bundles';
-import { downloadReceiptPng } from '../utils/receiptDownload';
+import { BRAND_INFO } from './catalog';
+import { PlacedOrder } from './types';
+import { formatPKR } from './bundles';
+import { downloadReceiptPng } from './receiptDownload';
 
 interface TrackOrderModalProps {
   open: boolean;

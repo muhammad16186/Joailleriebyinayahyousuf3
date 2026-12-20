@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Check, Copy, ExternalLink, X } from 'lucide-react';
-import { BRAND_INFO } from '../data/catalog';
+import { BRAND_INFO } from './catalog';
 
 interface QrCodeModalProps {
   open: boolean;

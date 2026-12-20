@@ -10,13 +10,13 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { BRAND_INFO, PRODUCTS } from '../data/catalog';
-import { CartItem, PlacedOrder, WireOption } from '../types';
+import { BRAND_INFO, PRODUCTS } from './catalog';
+import { CartItem, PlacedOrder, WireOption } from './types';
 import {
   calculateCartTotals,
   formatPKR,
   validatePromoCode,
-} from '../utils/bundles';
+} from './bundles';
 import { ProductImage } from './ProductImage';
 import { ReceiptCard } from './ReceiptCard';
 

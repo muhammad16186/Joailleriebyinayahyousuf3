@@ -10,9 +10,9 @@ import {
   ShoppingBag,
   Tag,
 } from 'lucide-react';
-import { BRAND_INFO, PRODUCTS } from '../data/catalog';
-import { Product, ProductCategory } from '../types';
-import { formatPKR } from '../utils/bundles';
+import { BRAND_INFO, PRODUCTS } from './catalog';
+import { Product, ProductCategory } from './types';
+import { formatPKR } from './bundles';
 import { ProductImage } from './ProductImage';
 
 interface HomeDashboardProps {

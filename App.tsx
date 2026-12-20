@@ -4,20 +4,20 @@
  */
 
 import { useEffect, useMemo, useState } from 'react';
-import { AppHeader } from './components/AppHeader';
-import { AtelierView } from './components/AtelierView';
-import { BagView } from './components/BagView';
-import { BottomNav } from './components/BottomNav';
-import { CustomOrderModal } from './components/CustomOrderModal';
-import { ExploreView } from './components/ExploreView';
-import { HomeDashboard } from './components/HomeDashboard';
-import { InstallBanner } from './components/InstallBanner';
-import { OffersView } from './components/OffersView';
-import { ProductDetailModal } from './components/ProductDetailModal';
-import { QrCodeModal } from './components/QrCodeModal';
-import { TrackOrderModal } from './components/TrackOrderModal';
-import { OFFERS } from './data/catalog';
-import { usePWAInstall } from './hooks/usePWAInstall';
+import { AppHeader } from './AppHeader';
+import { AtelierView } from './AtelierView';
+import { BagView } from './BagView';
+import { BottomNav } from './BottomNav';
+import { CustomOrderModal } from './CustomOrderModal';
+import { ExploreView } from './ExploreView';
+import { HomeDashboard } from './HomeDashboard';
+import { InstallBanner } from './InstallBanner';
+import { OffersView } from './OffersView';
+import { ProductDetailModal } from './ProductDetailModal';
+import { QrCodeModal } from './QrCodeModal';
+import { TrackOrderModal } from './TrackOrderModal';
+import { OFFERS } from './catalog';
+import { usePWAInstall } from './usePWAInstall';
 import {
   CartItem,
   NavTab,
@@ -26,7 +26,7 @@ import {
   ProductCategory,
   WireOption,
 } from './types';
-import { calculateCartTotals } from './utils/bundles';
+import { calculateCartTotals } from './bundles';
 
 const CART_KEY = 'joaillerie_cart_v1';
 const WISHLIST_KEY = 'joaillerie_wishlist_v1';

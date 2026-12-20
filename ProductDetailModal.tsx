@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Heart, ShoppingBag, X } from 'lucide-react';
-import { Product, WireOption } from '../types';
-import { formatPKR } from '../utils/bundles';
+import { Product, WireOption } from './types';
+import { formatPKR } from './bundles';
 import { ProductImage } from './ProductImage';
 
 interface ProductDetailModalProps {

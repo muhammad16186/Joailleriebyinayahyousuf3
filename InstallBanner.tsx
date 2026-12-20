@@ -1,5 +1,5 @@
 import { Download, X } from 'lucide-react';
-import { BRAND_INFO } from '../data/catalog';
+import { BRAND_INFO } from './catalog';
 
 interface InstallBannerProps {
   isInstalled: boolean;

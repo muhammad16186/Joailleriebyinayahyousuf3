@@ -1,5 +1,5 @@
 import { Bell, Compass, Home, ShoppingBag, UserCircle2 } from 'lucide-react';
-import { NavTab } from '../types';
+import { NavTab } from './types';
 
 interface BottomNavProps {
   activeTab: NavTab;

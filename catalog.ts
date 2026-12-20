@@ -1,4 +1,4 @@
-import type { FaqItem, OfferItem, Product } from '../types';
+import type { FaqItem, OfferItem, Product } from './types';
 
 export const BRAND_INFO = {
   name: 'Joaillerie by Inayah Yousuf',
