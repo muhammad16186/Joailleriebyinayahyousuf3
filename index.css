@@ -48,6 +48,35 @@
   box-shadow: 0 -6px 26px rgba(14, 58, 52, 0.18);
 }
 
+.order-section,
+.order-section * {
+  box-sizing: border-box;
+}
+
+.order-section,
+.order-section div,
+.order-section form,
+.order-section input,
+.order-section select,
+.order-section textarea,
+.order-section button {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .order-section form .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .order-section .promo-entry {
+    flex-direction: column;
+  }
+
+  .order-section .promo-entry > * {
+    width: 100%;
+  }
+}
+
 /* Subtle custom scrollbars for desktop */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

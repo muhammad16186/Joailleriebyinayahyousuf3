@@ -397,7 +397,7 @@ export function BagView({
 
   if (confirmedOrder) {
     return (
-      <div className="space-y-5 max-w-2xl mx-auto">
+      <div className="order-section space-y-5 max-w-2xl mx-auto">
         <div className="rounded-3xl bg-white tile-shadow p-6 sm:p-8 text-center space-y-3">
           <div className="w-14 h-14 mx-auto rounded-full bg-[#E6F4EC] text-[#146C43] flex items-center justify-center">
             <CheckCircle2 className="w-7 h-7" />
@@ -429,17 +429,19 @@ export function BagView({
 
   if (showLastReceipt && lastOrder) {
     return (
-      <ReceiptCard
-        order={lastOrder}
-        onContinueShopping={() => setShowLastReceipt(false)}
-        continueLabel="Back to Bag"
-      />
+      <div className="order-section">
+        <ReceiptCard
+          order={lastOrder}
+          onContinueShopping={() => setShowLastReceipt(false)}
+          continueLabel="Back to Bag"
+        />
+      </div>
     );
   }
 
   if (cart.length === 0) {
     return (
-      <div className="max-w-lg mx-auto space-y-5">
+      <div className="order-section max-w-lg mx-auto space-y-5">
         <div className="rounded-3xl bg-white tile-shadow p-8 sm:p-10 text-center">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-[#EEF3F1] text-[#0E3A34] flex items-center justify-center">
             <ShoppingBag className="w-7 h-7 stroke-[1.6]" />
@@ -492,7 +494,7 @@ export function BagView({
   }
 
   return (
-    <div className="grid lg:grid-cols-12 gap-6 items-start">
+    <div className="order-section grid lg:grid-cols-12 gap-6 items-start">
       {/* Items & Order Summary Column */}
       <div className="lg:col-span-6 space-y-4">
         {/* Free shipping progress */}
@@ -616,7 +618,7 @@ export function BagView({
                 </button>
               </div>
             ) : (
-              <div className="flex gap-2">
+              <div className="promo-entry flex gap-2">
                 <input
                   id="promo-code-input"
                   type="text"
