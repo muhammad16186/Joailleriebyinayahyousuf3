@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Check, Copy, X } from 'lucide-react';
+import { assetUrl } from '../assetUrl';
 
 interface NewYearSaleModalProps {
   open: boolean;
@@ -8,8 +9,9 @@ interface NewYearSaleModalProps {
 }
 
 const PROMO_CODE = 'INAYAH27';
-const NEW_YEAR_IMAGE =
-  import.meta.env.BASE_URL + 'assets/aistudio/d0596b09-7b4d-435c-a9d9-e5e9dd011d96_22c4e6f9.png';
+const NEW_YEAR_IMAGE = assetUrl(
+  '/assets/joaillerie/d0596b09-7b4d-435c-a9d9-e5e9dd011d96_22c4e6f9.png'
+);
 
 export function NewYearSaleModal({
   open,

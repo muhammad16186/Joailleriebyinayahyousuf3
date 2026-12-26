@@ -6,6 +6,7 @@ import {
   MessageCircle,
   Printer,
 } from 'lucide-react';
+import { assetUrl } from '../assetUrl';
 import { BRAND_INFO, PRODUCTS } from '../data/catalog';
 import type { PlacedOrder } from '../types';
 import { buildWhatsAppOrderUrl, formatPKR } from '../utils/bundles';
@@ -51,7 +52,7 @@ export function ReceiptCard({
         <div className="bg-[#0E3A34] text-white px-5 sm:px-7 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <img
-              src={BRAND_INFO.logoImage}
+              src={assetUrl(BRAND_INFO.logoImage)}
               alt="Joaillerie emblem"
               className="w-12 h-12 object-contain mix-blend-lighten shrink-0"
             />

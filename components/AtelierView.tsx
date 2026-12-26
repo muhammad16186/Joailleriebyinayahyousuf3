@@ -16,6 +16,7 @@ import {
   GEM_GALLERY,
   POLICIES,
 } from '../data/catalog';
+import { assetUrl } from '../assetUrl';
 import { FaqItem } from '../types';
 import { ProductImage } from './ProductImage';
 
@@ -53,7 +54,7 @@ export function AtelierView({ onOpenCustom }: AtelierViewProps) {
       <section className="rounded-3xl bg-white tile-shadow overflow-hidden grid md:grid-cols-12 items-stretch">
         <div className="md:col-span-5 bg-[#1B1F1E] aspect-[4/4] md:aspect-auto">
           <ProductImage
-            src={BRAND_INFO.artisanImage}
+            src={assetUrl(BRAND_INFO.artisanImage)}
             alt="Inayah Yousuf, founder of Joaillerie"
             className="w-full h-full object-cover object-top"
           />
