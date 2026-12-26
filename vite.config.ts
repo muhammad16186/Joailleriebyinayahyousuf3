@@ -10,24 +10,58 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies standalone media and PWA files that Vite does not bundle.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'copy-static-site-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
+
+          const staticExtensions = new Set([
+            '.jpg',
+            '.jpeg',
+            '.png',
+            '.webp',
+            '.mp4',
+            '.pdf',
+          ]);
+          const distMediaDir = path.resolve(distDir, 'assets/joaillerie');
+          fs.mkdirSync(distMediaDir, {recursive: true});
+
+          for (const entry of fs.readdirSync(__dirname, {withFileTypes: true})) {
+            if (!entry.isFile()) {
+              continue;
+            }
+            const extension = path.extname(entry.name).toLowerCase();
+            if (staticExtensions.has(extension) && entry.name !== 'apple-touch-icon.png') {
+              fs.copyFileSync(
+                path.resolve(__dirname, entry.name),
+                path.resolve(distMediaDir, entry.name),
+              );
+            }
+          }
+
+          for (const fileName of [
+            'service-worker.js',
+            'apple-touch-icon.png',
+            'pwa-192x192.png',
+            'pwa-512x512.png',
+            'pwa-maskable-512x512.png',
+          ]) {
+            const source = path.resolve(__dirname, fileName);
+            if (fs.existsSync(source)) {
+              fs.copyFileSync(source, path.resolve(distDir, fileName));
+            }
           }
         },
       },
