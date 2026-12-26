@@ -9,7 +9,7 @@ interface NewYearSaleModalProps {
 
 const PROMO_CODE = 'INAYAH27';
 const NEW_YEAR_IMAGE =
-  '/assets/aistudio/d0596b09-7b4d-435c-a9d9-e5e9dd011d96_22c4e6f9.png';
+  import.meta.env.BASE_URL + 'assets/aistudio/d0596b09-7b4d-435c-a9d9-e5e9dd011d96_22c4e6f9.png';
 
 export function NewYearSaleModal({
   open,

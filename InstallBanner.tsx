@@ -25,7 +25,7 @@ export function InstallBanner({
     >
       <div className="flex items-start gap-3">
         <img
-          src="/pwa-192x192.png"
+          src={import.meta.env.BASE_URL + "pwa-192x192.png"}
           alt={BRAND_INFO.name}
           className="w-11 h-11 rounded-xl object-cover shrink-0 bg-[#0E3A34] ring-1 ring-[#0E3A34]/10"
         />

@@ -14,23 +14,15 @@
         window.deferredPrompt = null;
         window.dispatchEvent(new Event('pwa-installed'));
       });
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker
-          .register('/service-worker.js', { scope: '/' })
-          .then(function (reg) {
-            reg.update();
-          })
-          .catch(function () {});
-      }
     </script>
     <meta name="theme-color" content="#0E3A34" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Joaillerie" />
-    <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="manifest" href="%BASE_URL%manifest.json" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%pwa-192x192.png" />
     <title>Joaillerie by Inayah Yousuf</title>
     <meta name="description" content="Delicate wire-wrapped jewellery made with passion. A quiet luxury for everyday moments." />
     <meta property="og:title" content="Joaillerie by Inayah Yousuf" />
@@ -43,6 +35,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/main.tsx"></script>
+    <script type="module" src="%BASE_URL%src/main.tsx"></script>
   </body>
 </html>

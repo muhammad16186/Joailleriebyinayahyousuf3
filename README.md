@@ -1,20 +1,19 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Joaillerie by Inayah Yousuf
 
-# Run and deploy your AI Studio app
+Updated Google AI Studio project prepared for GitHub Pages.
 
-This contains everything you need to run your app locally.
+## Publish
 
-View your app in AI Studio: https://ai.studio/apps/43b27e65-4f4f-44b1-aba5-d8e5641e1992
+1. Upload the contents of this folder to the existing GitHub repository.
+2. Preserve `.github/workflows/static.yml`.
+3. Commit the changes to the `main` branch.
+4. GitHub Actions builds with Bun and deploys the `dist` folder to GitHub Pages.
 
-## Run Locally
+The Vite base path, PWA manifest, service worker, and public image URLs are configured for:
+`https://inayahyousuf28.github.io/Joailleriebyinayahyousuf3/`
 
-**Prerequisites:**  Node.js
+## Local development
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- Install: `bun install`
+- Development server: `bun run dev`
+- Production build: `bun run build`

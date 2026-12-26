@@ -1,12 +1,13 @@
-const CACHE_NAME = 'joaillerie-pwa-v12';
+const CACHE_NAME = 'joaillerie-pwa-v13';
+const BASE_PATH = new URL('.', self.location.href).pathname;
 const APP_SHELL_ASSETS = [
-  '/',
-  '/manifest.json',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/pwa-maskable-512x512.png',
-  '/apple-touch-icon.png',
-  '/assets/joaillerie/brand-logo.jpg',
+  BASE_PATH,
+  `${BASE_PATH}manifest.json`,
+  `${BASE_PATH}pwa-192x192.png`,
+  `${BASE_PATH}pwa-512x512.png`,
+  `${BASE_PATH}pwa-maskable-512x512.png`,
+  `${BASE_PATH}apple-touch-icon.png`,
+  `${BASE_PATH}assets/joaillerie/brand-logo.jpg`,
 ];
 
 self.addEventListener('install', (event) => {
@@ -44,7 +45,7 @@ function isViteDevRequest(url) {
     path.startsWith('/@vite/') ||
     path.startsWith('/@fs/') ||
     path.startsWith('/@id/') ||
-    path.startsWith('/src/') ||
+    path.startsWith(`${BASE_PATH}src/`) ||
     path === '/@react-refresh' ||
     path.endsWith('.ts') ||
     path.endsWith('.tsx') ||
@@ -70,27 +71,27 @@ self.addEventListener('fetch', (event) => {
 
   // Never cache the service worker script, API endpoints, or Vite dev modules
   if (
-    url.pathname === '/service-worker.js' ||
-    url.pathname.startsWith('/api/') ||
+    url.pathname === `${BASE_PATH}service-worker.js` ||
+    url.pathname.startsWith(`${BASE_PATH}api/`) ||
     isViteDevRequest(url)
   ) {
     return;
   }
 
   // Network-first for manifest and HTML navigations so updates always arrive cleanly
-  if (request.mode === 'navigate' || url.pathname === '/manifest.json') {
+  if (request.mode === 'navigate' || url.pathname === `${BASE_PATH}manifest.json`) {
     event.respondWith(
       fetch(request)
         .then((response) => {
           if (response.ok) {
-            const cacheKey = url.pathname === '/manifest.json' ? '/manifest.json' : '/';
+            const cacheKey = url.pathname === `${BASE_PATH}manifest.json` ? `${BASE_PATH}manifest.json` : BASE_PATH;
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
           }
           return response;
         })
         .catch(() =>
-          caches.match(url.pathname === '/manifest.json' ? '/manifest.json' : '/')
+          caches.match(url.pathname === `${BASE_PATH}manifest.json` ? `${BASE_PATH}manifest.json` : BASE_PATH)
         )
     );
     return;
