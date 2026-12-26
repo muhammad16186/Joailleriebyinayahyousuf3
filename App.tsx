@@ -3,21 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useMemo, useState } from 'react';
-import { AppHeader } from './AppHeader';
-import { AtelierView } from './AtelierView';
-import { BagView } from './BagView';
-import { BottomNav } from './BottomNav';
-import { CustomOrderModal } from './CustomOrderModal';
-import { ExploreView } from './ExploreView';
-import { HomeDashboard } from './HomeDashboard';
-import { InstallBanner } from './InstallBanner';
-import { OffersView } from './OffersView';
-import { ProductDetailModal } from './ProductDetailModal';
-import { QrCodeModal } from './QrCodeModal';
-import { TrackOrderModal } from './TrackOrderModal';
-import { OFFERS } from './catalog';
-import { usePWAInstall } from './usePWAInstall';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AppHeader } from './components/AppHeader';
+import { AtelierView } from './components/AtelierView';
+import { BagView } from './components/BagView';
+import { BottomNav } from './components/BottomNav';
+import { CustomOrderModal } from './components/CustomOrderModal';
+import { ExploreView } from './components/ExploreView';
+import { HomeDashboard } from './components/HomeDashboard';
+import { InstallBanner } from './components/InstallBanner';
+import { KundanAnnouncement } from './components/KundanAnnouncement';
+import { NewYearSaleModal } from './components/NewYearSaleModal';
+import { OffersView } from './components/OffersView';
+import { ProductDetailModal } from './components/ProductDetailModal';
+import { QrCodeModal } from './components/QrCodeModal';
+import { TrackOrderModal } from './components/TrackOrderModal';
+import { OFFERS } from './data/catalog';
+import { usePWAInstall } from './hooks/usePWAInstall';
 import {
   CartItem,
   NavTab,
@@ -26,12 +28,13 @@ import {
   ProductCategory,
   WireOption,
 } from './types';
-import { calculateCartTotals } from './bundles';
+import { calculateCartTotals, isNewYearSaleDatePKT } from './utils/bundles';
 
 const CART_KEY = 'joaillerie_cart_v1';
 const WISHLIST_KEY = 'joaillerie_wishlist_v1';
 const LAST_ORDER_KEY = 'joaillerie_last_order_v1';
 const OFFERS_SEEN_KEY = 'joaillerie_offers_seen_v1';
+const NEW_YEAR_SALE_SEEN_KEY = 'joaillerie_new_year_sale_2027_seen_v1';
 
 function readStorage<T>(key: string, fallback: T): T {
   try {
@@ -64,7 +67,16 @@ export default function App() {
   const [installNotice, setInstallNotice] = useState<'cancelled' | 'unavailable' | null>(null);
   const [installBannerDismissed, setInstallBannerDismissed] = useState(false);
   const [promptCancelled, setPromptCancelled] = useState(false);
-  const { isInstallable, isInstalled, install } = usePWAInstall();
+  const [kundanNoticeDismissed, setKundanNoticeDismissed] = useState(false);
+  const [newYearSaleOpen, setNewYearSaleOpen] = useState(false);
+  const [previewMode] = useState<'new-year-sale' | 'kundan' | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const param = new URLSearchParams(window.location.search).get('preview');
+    if (param === 'new-year-sale' || param === 'kundan') return param;
+    return null;
+  });
+  const newYearShownRef = useRef(false);
+  const { isInstallable, isInstalled, isStandalone, install } = usePWAInstall();
 
   useEffect(() => {
     try {
@@ -103,6 +115,41 @@ export default function App() {
     const t = setTimeout(() => setInstallNotice(null), 6000);
     return () => clearTimeout(t);
   }, [installNotice]);
+
+  useEffect(() => {
+    if (previewMode === 'new-year-sale') {
+      setNewYearSaleOpen(true);
+      return;
+    }
+
+    if (!isStandalone) {
+      setNewYearSaleOpen(false);
+      return;
+    }
+
+    const evaluateNewYearSale = () => {
+      if (!isNewYearSaleDatePKT()) {
+        setNewYearSaleOpen(false);
+        return;
+      }
+      if (newYearShownRef.current) return;
+      try {
+        if (localStorage.getItem(NEW_YEAR_SALE_SEEN_KEY) === 'true') {
+          newYearShownRef.current = true;
+          return;
+        }
+        localStorage.setItem(NEW_YEAR_SALE_SEEN_KEY, 'true');
+      } catch {
+        // Fallback: newYearShownRef still limits display to once per session
+      }
+      newYearShownRef.current = true;
+      setNewYearSaleOpen(true);
+    };
+
+    evaluateNewYearSale();
+    const interval = window.setInterval(evaluateNewYearSale, 60_000);
+    return () => window.clearInterval(interval);
+  }, [isStandalone, previewMode]);
 
   const totals = useMemo(() => calculateCartTotals(cart), [cart]);
 
@@ -302,6 +349,33 @@ export default function App() {
         offerBadgeCount={offersSeen ? 0 : OFFERS.length}
         onSelectTab={navigateTab}
       />
+
+      {/* App-Only New Kundan Jewellery Collection Notification */}
+      {(isStandalone || previewMode === 'kundan') &&
+        !kundanNoticeDismissed &&
+        !newYearSaleOpen &&
+        !installNotice && (
+          <KundanAnnouncement
+            onViewCollection={() => {
+              setKundanNoticeDismissed(true);
+              openCollection('Kundan Jewellery');
+            }}
+            onDismiss={() => setKundanNoticeDismissed(true)}
+          />
+        )}
+
+      {/* App-Only New Year Sale Pop-up — 1 January 2027 (PKT) Only */}
+      {((isStandalone && isNewYearSaleDatePKT()) || previewMode === 'new-year-sale') &&
+        newYearSaleOpen && (
+          <NewYearSaleModal
+            open={newYearSaleOpen}
+            onClose={() => setNewYearSaleOpen(false)}
+            onShopNow={() => {
+              setNewYearSaleOpen(false);
+              openCollection('All');
+            }}
+          />
+        )}
 
       {/* Interactive Modals */}
       <ProductDetailModal

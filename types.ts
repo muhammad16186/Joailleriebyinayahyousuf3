@@ -3,6 +3,7 @@ export type NavTab = 'home' | 'explore' | 'bag' | 'offers' | 'atelier';
 export type ProductCategory =
   | 'All'
   | 'Rs. 200 Edit'
+  | 'Kundan Jewellery'
   | 'Drops'
   | 'Studs'
   | 'Hoops'
@@ -15,12 +16,13 @@ export interface Product {
   id: string;
   name: string;
   price: number;
-  collection: 'Rs. 200 Edit' | 'Hoops' | 'Signature Earrings' | 'Rings';
+  collection: 'Rs. 200 Edit' | 'Hoops' | 'Signature Earrings' | 'Rings' | 'Kundan Jewellery';
   category: Exclude<ProductCategory, 'All' | 'Rs. 200 Edit'>;
   image: string;
   description: string;
   featured?: boolean;
   bundleGroup?: 'trio-500' | 'trio-800';
+  imagePosition?: string;
 }
 
 export interface CartItem {

@@ -13,28 +13,25 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      // Copies src/assets into dist/ so root-relative URLs like
+      // "/src/assets/images/..." (e.g. generate_image output) still resolve
+      // in production builds. Do not remove.
       {
-        name: 'copy-product-images',
+        name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          if (fs.existsSync(distDir)) {
-            for (const fileName of fs.readdirSync(__dirname)) {
-              if (/\.(?:jpe?g|png)$/i.test(fileName)) {
-                fs.copyFileSync(
-                  path.resolve(__dirname, fileName),
-                  path.resolve(distDir, fileName)
-                );
-              }
-            }
+          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distAssets = path.resolve(distDir, 'src/assets');
+          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
         },
       },
     ],
-    base: './',
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {
