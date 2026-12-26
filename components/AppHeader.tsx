@@ -1,4 +1,5 @@
 import { ArrowLeft, Download, QrCode } from 'lucide-react';
+import { assetUrl } from '../assetUrl';
 import { BRAND_INFO, PRODUCTS } from '../data/catalog';
 import { NavTab } from '../types';
 
@@ -72,7 +73,7 @@ export function AppHeader({
               </button>
             ) : (
               <img
-                src={BRAND_INFO.logoImage}
+                src={assetUrl(BRAND_INFO.logoImage)}
                 alt="Joaillerie emblem"
                 className="w-8 h-8 sm:w-9 sm:h-9 object-contain mix-blend-lighten shrink-0 rounded-full"
               />
@@ -138,7 +139,7 @@ export function AppHeader({
             {/* Right-side decorative brand mark illustration seamlessly blended onto deep emerald */}
             <div className="shrink-0 relative flex items-center justify-center w-[132px] h-[132px] sm:w-[168px] sm:h-[168px] lg:w-[210px] lg:h-[210px]">
               <img
-                src={BRAND_INFO.logoImage}
+                src={assetUrl(BRAND_INFO.logoImage)}
                 alt="Joaillerie wire-wrapped portrait emblem"
                 className="w-full h-full object-contain mix-blend-lighten opacity-95 select-none pointer-events-none"
               />
