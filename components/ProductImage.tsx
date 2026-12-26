@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Gem } from 'lucide-react';
+import { assetUrl } from '../assetUrl';
 
 interface ProductImageProps {
   src: string;
@@ -9,6 +10,7 @@ interface ProductImageProps {
 
 export function ProductImage({ src, alt, className = '' }: ProductImageProps) {
   const [failed, setFailed] = useState(false);
+  const imageSrc = src.startsWith('/assets/joaillerie/') ? assetUrl(src) : src;
 
   if (failed) {
     return (
@@ -25,7 +27,7 @@ export function ProductImage({ src, alt, className = '' }: ProductImageProps) {
 
   return (
     <img
-      src={src}
+      src={imageSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading="lazy"
