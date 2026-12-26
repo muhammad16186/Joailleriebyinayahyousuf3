@@ -1,4 +1,4 @@
-import type { FaqItem, OfferItem, Product } from './types';
+import type { FaqItem, OfferItem, Product } from '../types';
 
 export const BRAND_INFO = {
   name: 'Joaillerie by Inayah Yousuf',
@@ -495,6 +495,55 @@ export const PRODUCTS: Product[] = [
     description: 'Playful rosé-tinted bead drops suspended from hand-twirled loops.',
     bundleGroup: 'trio-800',
   },
+  {
+    id: 'olive-elegance',
+    name: 'Olive Elegance',
+    price: 300,
+    collection: 'Signature Earrings',
+    category: 'Drops',
+    image: '/assets/joaillerie/olive-elegance.jpg',
+    description: '',
+    imagePosition: 'object-[50%_60%]',
+  },
+  {
+    id: 'love-loop',
+    name: 'Love Loop',
+    price: 250,
+    collection: 'Signature Earrings',
+    category: 'Drops',
+    image: '/assets/joaillerie/love-loop.jpg',
+    description: '',
+    imagePosition: 'object-[50%_55%]',
+  },
+  {
+    id: 'eclipse',
+    name: 'Eclipse',
+    price: 350,
+    collection: 'Signature Earrings',
+    category: 'Drops',
+    image: '/assets/joaillerie/eclipse.jpg',
+    description: '',
+    imagePosition: 'object-[50%_68%]',
+  },
+  {
+    id: 'lilac-stone',
+    name: 'Lilac Stone',
+    price: 700,
+    collection: 'Signature Earrings',
+    category: 'Drops',
+    image: '/assets/joaillerie/lilac-stone.jpg',
+    description: '',
+  },
+  {
+    id: 'violet-whimsy',
+    name: 'Violet Whimsy',
+    price: 500,
+    collection: 'Signature Earrings',
+    category: 'Drops',
+    image: '/assets/joaillerie/violet-whimsy.jpg',
+    description: '',
+    imagePosition: 'object-[50%_62%]',
+  },
 
   // Rings
   {
@@ -524,6 +573,71 @@ export const PRODUCTS: Product[] = [
     category: 'Rings',
     image: '/assets/joaillerie/pink-sphere-ring.jpg',
     description: 'Smooth blush sphere set securely within a delicately coiled wire ring.',
+  },
+
+  // Kundan Jewellery
+  {
+    id: 'petal-grace',
+    name: 'Petal Grace',
+    price: 350,
+    collection: 'Kundan Jewellery',
+    category: 'Kundan Jewellery',
+    image: '/assets/joaillerie/petal-grace.jpg',
+    description: '',
+  },
+  {
+    id: 'seaelle',
+    name: 'Seaelle',
+    price: 200,
+    collection: 'Kundan Jewellery',
+    category: 'Kundan Jewellery',
+    image: '/assets/joaillerie/seaelle.jpg',
+    description: '',
+  },
+  {
+    id: 'flora-luxe',
+    name: 'Flora Luxe',
+    price: 250,
+    collection: 'Kundan Jewellery',
+    category: 'Kundan Jewellery',
+    image: '/assets/joaillerie/flora-luxe.jpg',
+    description: '',
+  },
+  {
+    id: 'aqua-flora',
+    name: 'Aqua Flora',
+    price: 400,
+    collection: 'Kundan Jewellery',
+    category: 'Kundan Jewellery',
+    image: '/assets/joaillerie/aqua-flora.jpg',
+    description: '',
+  },
+  {
+    id: 'diamond-dew',
+    name: 'Diamond Dew',
+    price: 300,
+    collection: 'Kundan Jewellery',
+    category: 'Kundan Jewellery',
+    image: '/assets/joaillerie/diamond-dew.jpg',
+    description: '',
+  },
+  {
+    id: 'emerald-aura',
+    name: 'Emerald Aura',
+    price: 400,
+    collection: 'Kundan Jewellery',
+    category: 'Kundan Jewellery',
+    image: '/assets/joaillerie/emerald-aura.jpg',
+    description: '',
+  },
+  {
+    id: 'trio-turquoise',
+    name: 'Trio Turquoise',
+    price: 500,
+    collection: 'Kundan Jewellery',
+    category: 'Kundan Jewellery',
+    image: '/assets/joaillerie/trio-turquoise.jpg',
+    description: '',
   },
 ];
 

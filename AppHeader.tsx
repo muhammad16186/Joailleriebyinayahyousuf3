@@ -1,7 +1,6 @@
 import { ArrowLeft, Download, QrCode } from 'lucide-react';
-import { BRAND_INFO } from './catalog';
-import { assetUrl } from './assetUrl';
-import { NavTab } from './types';
+import { BRAND_INFO, PRODUCTS } from '../data/catalog';
+import { NavTab } from '../types';
 
 interface AppHeaderProps {
   activeTab: NavTab;
@@ -19,7 +18,7 @@ const TAB_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
   },
   explore: {
     title: 'Explore Collection',
-    subtitle: '44 handmade wire-wrapped designs',
+    subtitle: `${PRODUCTS.length} handmade designs`,
   },
   bag: {
     title: 'Your Shopping Bag',
@@ -73,7 +72,7 @@ export function AppHeader({
               </button>
             ) : (
               <img
-                src={assetUrl(BRAND_INFO.logoImage)}
+                src={BRAND_INFO.logoImage}
                 alt="Joaillerie emblem"
                 className="w-8 h-8 sm:w-9 sm:h-9 object-contain mix-blend-lighten shrink-0 rounded-full"
               />
@@ -139,7 +138,7 @@ export function AppHeader({
             {/* Right-side decorative brand mark illustration seamlessly blended onto deep emerald */}
             <div className="shrink-0 relative flex items-center justify-center w-[132px] h-[132px] sm:w-[168px] sm:h-[168px] lg:w-[210px] lg:h-[210px]">
               <img
-                src={assetUrl(BRAND_INFO.logoImage)}
+                src={BRAND_INFO.logoImage}
                 alt="Joaillerie wire-wrapped portrait emblem"
                 className="w-full h-full object-contain mix-blend-lighten opacity-95 select-none pointer-events-none"
               />

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Gem } from 'lucide-react';
-import { assetUrl } from './assetUrl';
 
 interface ProductImageProps {
   src: string;
@@ -26,7 +25,7 @@ export function ProductImage({ src, alt, className = '' }: ProductImageProps) {
 
   return (
     <img
-      src={assetUrl(src)}
+      src={src}
       alt={alt}
       referrerPolicy="no-referrer"
       loading="lazy"

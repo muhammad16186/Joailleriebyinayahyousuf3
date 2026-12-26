@@ -8,11 +8,11 @@ import {
   PackageCheck,
   Palette,
   ShoppingBag,
-  Tag,
+  Sparkles,
 } from 'lucide-react';
-import { BRAND_INFO, PRODUCTS } from './catalog';
-import { Product, ProductCategory } from './types';
-import { formatPKR } from './bundles';
+import { BRAND_INFO, PRODUCTS } from '../data/catalog';
+import { Product, ProductCategory } from '../types';
+import { formatPKR } from '../utils/bundles';
 import { ProductImage } from './ProductImage';
 
 interface HomeDashboardProps {
@@ -39,6 +39,7 @@ export function HomeDashboard({
   onToggleWishlist,
 }: HomeDashboardProps) {
   const featured = PRODUCTS.filter((p) => p.featured).slice(0, 4);
+  const kundanProducts = PRODUCTS.filter((p) => p.collection === 'Kundan Jewellery');
 
   const tiles = [
     {
@@ -48,10 +49,10 @@ export function HomeDashboard({
       onClick: () => onOpenCollection('All'),
     },
     {
-      id: 'rs200',
-      label: 'Rs. 200',
-      icon: Tag,
-      onClick: () => onOpenCollection('Rs. 200 Edit'),
+      id: 'kundan',
+      label: 'Kundan',
+      icon: Sparkles,
+      onClick: () => onOpenCollection('Kundan Jewellery'),
     },
     {
       id: 'earrings',
@@ -157,7 +158,7 @@ export function HomeDashboard({
             onClick={() => onOpenCollection('All')}
             className="text-xs sm:text-sm font-semibold text-[#0E3A34] hover:underline whitespace-nowrap shrink-0 inline-flex items-center gap-0.5 cursor-pointer"
           >
-            View all 44
+            View all {PRODUCTS.length}
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
@@ -180,7 +181,7 @@ export function HomeDashboard({
                     <ProductImage
                       src={product.image}
                       alt={product.name}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className={`w-full h-full object-cover ${product.imagePosition ?? 'object-center'} transition-transform duration-300 group-hover:scale-[1.03]`}
                     />
                   </button>
                   <button
@@ -221,6 +222,84 @@ export function HomeDashboard({
           })}
         </div>
       </section>
+
+      {/* Separate Kundan Jewellery Section */}
+      {kundanProducts.length > 0 && (
+        <section aria-label="Kundan Jewellery" className="lg:col-span-12 pt-1 lg:pt-2">
+          <div className="flex items-end justify-between gap-4 mb-4">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#172422]">
+              Kundan Jewellery
+            </h2>
+            <button
+              type="button"
+              onClick={() => onOpenCollection('Kundan Jewellery')}
+              className="text-xs sm:text-sm font-semibold text-[#0E3A34] hover:underline whitespace-nowrap shrink-0 inline-flex items-center gap-0.5 cursor-pointer"
+            >
+              View all {kundanProducts.length}
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            {kundanProducts.map((product) => {
+              const wished = wishlistIds.includes(product.id);
+              return (
+                <article
+                  key={product.id}
+                  className="group rounded-2xl bg-white tile-shadow overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <div className="relative aspect-[4/3] w-full bg-[#EDF2F0] overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProduct(product)}
+                      className="w-full h-full block cursor-pointer focus-visible:outline-none"
+                      aria-label={`View ${product.name}`}
+                    >
+                      <ProductImage
+                        src={product.image}
+                        alt={product.name}
+                        className={`w-full h-full object-cover ${product.imagePosition ?? 'object-center'} transition-transform duration-300 group-hover:scale-[1.03]`}
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onToggleWishlist(product.id)}
+                      aria-label={
+                        wished ? `Remove ${product.name} from saved` : `Save ${product.name}`
+                      }
+                      className="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:bg-white transition cursor-pointer"
+                    >
+                      <Heart
+                        className={`w-4 h-4 ${
+                          wished
+                            ? 'fill-[#C84B4B] text-[#C84B4B]'
+                            : 'text-[#394B48] stroke-[1.8]'
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(product)}
+                    className="p-3 sm:p-4 text-left flex-1 flex flex-col justify-between cursor-pointer"
+                  >
+                    <div>
+                      <p className="text-[11px] text-[#667875]">{product.category}</p>
+                      <h3 className="text-[13.5px] sm:text-[15px] font-semibold text-[#172422] leading-snug mt-0.5 line-clamp-2">
+                        {product.name}
+                      </h3>
+                    </div>
+                    <p className="mt-2 text-sm font-semibold text-[#0E3A34] tabular-nums">
+                      {formatPKR(product.price)}
+                    </p>
+                  </button>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

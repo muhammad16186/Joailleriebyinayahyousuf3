@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Heart, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
-import { PRODUCTS } from './catalog';
-import { Product, ProductCategory } from './types';
-import { formatPKR } from './bundles';
+import { PRODUCTS } from '../data/catalog';
+import { Product, ProductCategory } from '../types';
+import { formatPKR } from '../utils/bundles';
 import { ProductImage } from './ProductImage';
 
 interface ExploreViewProps {
@@ -16,7 +16,7 @@ interface ExploreViewProps {
 
 const CATEGORIES: Array<ProductCategory | 'Saved'> = [
   'All',
-  'Rs. 200 Edit',
+  'Kundan Jewellery',
   'Drops',
   'Studs',
   'Hoops',
@@ -49,7 +49,7 @@ export function ExploreView({
       if (showSavedOnly) {
         if (!wishlistIds.includes(p.id)) return false;
       } else if (selectedCategory === 'Rs. 200 Edit') {
-        if (p.price !== 200) return false;
+        if (p.price !== 200 || p.collection === 'Kundan Jewellery') return false;
       } else if (selectedCategory !== 'All' && p.category !== selectedCategory) {
         return false;
       }
@@ -80,6 +80,93 @@ export function ExploreView({
       onChangeCategory(filter);
     }
   };
+
+  const renderProductCard = (product: Product) => {
+    const wished = wishlistIds.includes(product.id);
+    return (
+      <article
+        key={product.id}
+        className="group rounded-2xl bg-white tile-shadow overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5"
+      >
+        <div className="relative aspect-[4/3] w-full bg-[#EDF2F0] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => onSelectProduct(product)}
+            className="w-full h-full block cursor-pointer"
+            aria-label={`Inspect ${product.name}`}
+          >
+            <ProductImage
+              src={product.image}
+              alt={product.name}
+              className={`w-full h-full object-cover ${product.imagePosition ?? 'object-center'} transition-transform duration-300 group-hover:scale-[1.04]`}
+            />
+          </button>
+          <button
+            type="button"
+            onClick={() => onToggleWishlist(product.id)}
+            aria-label={
+              wished ? `Remove ${product.name} from saved` : `Save ${product.name}`
+            }
+            className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:bg-white transition cursor-pointer"
+          >
+            <Heart
+              className={`w-4 h-4 ${
+                wished
+                  ? 'fill-[#C84B4B] text-[#C84B4B]'
+                  : 'text-[#3B4E4B] stroke-[1.8]'
+              }`}
+            />
+          </button>
+        </div>
+
+        <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+          <button
+            type="button"
+            onClick={() => onSelectProduct(product)}
+            className="text-left cursor-pointer"
+          >
+            <p className="text-[11px] text-[#667875] flex items-center gap-1.5">
+              <span>{product.category}</span>
+              {product.bundleGroup && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-[#8B6A2E] font-medium">
+                    {product.bundleGroup === 'trio-500' ? 'Trio Rs. 500' : 'Trio Rs. 800'}
+                  </span>
+                </>
+              )}
+            </p>
+            <h3 className="text-[13.5px] font-semibold text-[#172422] leading-snug mt-0.5 line-clamp-2">
+              {product.name}
+            </h3>
+          </button>
+
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm font-semibold text-[#0E3A34] tabular-nums">
+              {formatPKR(product.price)}
+            </span>
+            <button
+              type="button"
+              onClick={() => onQuickAdd(product)}
+              aria-label={`Add ${product.name} to bag`}
+              className="min-h-[34px] min-w-[34px] px-2.5 rounded-full bg-[#EEF3F1] text-[#0E3A34] hover:bg-[#0E3A34] hover:text-white active:scale-95 transition flex items-center justify-center gap-1 text-xs font-semibold cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+              <span className="hidden sm:inline">Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    );
+  };
+
+  const splitKundanSection = activeFilter === 'All' && !query.trim();
+  const mainGridProducts = splitKundanSection
+    ? filteredProducts.filter((p) => p.collection !== 'Kundan Jewellery')
+    : filteredProducts;
+  const kundanSectionProducts = splitKundanSection
+    ? filteredProducts.filter((p) => p.collection === 'Kundan Jewellery')
+    : [];
 
   return (
     <div className="space-y-5">
@@ -195,89 +282,25 @@ export function ExploreView({
             }}
             className="mt-5 px-5 py-2.5 rounded-full bg-[#0E3A34] text-white text-sm font-medium hover:bg-[#164C44] transition cursor-pointer"
           >
-            Browse all 44 pieces
+            Browse all {PRODUCTS.length} pieces
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
-          {filteredProducts.map((product) => {
-            const wished = wishlistIds.includes(product.id);
-            return (
-              <article
-                key={product.id}
-                className="group rounded-2xl bg-white tile-shadow overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <div className="relative aspect-[4/3] w-full bg-[#EDF2F0] overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => onSelectProduct(product)}
-                    className="w-full h-full block cursor-pointer"
-                    aria-label={`Inspect ${product.name}`}
-                  >
-                    <ProductImage
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onToggleWishlist(product.id)}
-                    aria-label={
-                      wished ? `Remove ${product.name} from saved` : `Save ${product.name}`
-                    }
-                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:bg-white transition cursor-pointer"
-                  >
-                    <Heart
-                      className={`w-4 h-4 ${
-                        wished
-                          ? 'fill-[#C84B4B] text-[#C84B4B]'
-                          : 'text-[#3B4E4B] stroke-[1.8]'
-                      }`}
-                    />
-                  </button>
-                </div>
+        <div className="space-y-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            {mainGridProducts.map(renderProductCard)}
+          </div>
 
-                <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => onSelectProduct(product)}
-                    className="text-left cursor-pointer"
-                  >
-                    <p className="text-[11px] text-[#667875] flex items-center gap-1.5">
-                      <span>{product.category}</span>
-                      {product.bundleGroup && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-[#8B6A2E] font-medium">
-                            {product.bundleGroup === 'trio-500' ? 'Trio Rs. 500' : 'Trio Rs. 800'}
-                          </span>
-                        </>
-                      )}
-                    </p>
-                    <h3 className="text-[13.5px] font-semibold text-[#172422] leading-snug mt-0.5 line-clamp-2">
-                      {product.name}
-                    </h3>
-                  </button>
-
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-[#0E3A34] tabular-nums">
-                      {formatPKR(product.price)}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onQuickAdd(product)}
-                      aria-label={`Add ${product.name} to bag`}
-                      className="min-h-[34px] min-w-[34px] px-2.5 rounded-full bg-[#EEF3F1] text-[#0E3A34] hover:bg-[#0E3A34] hover:text-white active:scale-95 transition flex items-center justify-center gap-1 text-xs font-semibold cursor-pointer"
-                    >
-                      <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-                      <span className="hidden sm:inline">Add</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {splitKundanSection && kundanSectionProducts.length > 0 && (
+            <section aria-label="Kundan Jewellery" className="pt-2 space-y-4">
+              <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#172422]">
+                Kundan Jewellery
+              </h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                {kundanSectionProducts.map(renderProductCard)}
+              </div>
+            </section>
+          )}
         </div>
       )}
     </div>

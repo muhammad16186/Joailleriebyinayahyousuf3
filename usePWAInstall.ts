@@ -17,13 +17,19 @@ export function usePWAInstall() {
       typeof window !== 'undefined' ? window.deferredPrompt ?? null : null
     );
   const [isInstalled, setIsInstalled] = useState(false);
+  const [isStandalone, setIsStandalone] = useState(false);
 
   useEffect(() => {
+    const standaloneMedia = window.matchMedia('(display-mode: standalone)');
+    const overlayMedia = window.matchMedia('(display-mode: window-controls-overlay)');
     const checkStandalone = () =>
-      window.matchMedia('(display-mode: standalone)').matches ||
+      standaloneMedia.matches ||
+      overlayMedia.matches ||
       (window.navigator as unknown as { standalone?: boolean }).standalone === true;
 
-    setIsInstalled(checkStandalone());
+    const standalone = checkStandalone();
+    setIsStandalone(standalone);
+    setIsInstalled(standalone);
 
     if (window.deferredPrompt) {
       setDeferredPrompt(window.deferredPrompt);
@@ -48,23 +54,26 @@ export function usePWAInstall() {
       setDeferredPrompt(null);
     };
 
-    const media = window.matchMedia('(display-mode: standalone)');
-    const handleDisplayChange = (e: MediaQueryListEvent) => {
-      if (e.matches) setIsInstalled(true);
+    const handleDisplayChange = () => {
+      const standalone = checkStandalone();
+      setIsStandalone(standalone);
+      if (standalone) setIsInstalled(true);
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     window.addEventListener('pwa-prompt-ready', handlePromptReady);
     window.addEventListener('appinstalled', handleAppInstalled);
     window.addEventListener('pwa-installed', handleAppInstalled);
-    media.addEventListener?.('change', handleDisplayChange);
+    standaloneMedia.addEventListener?.('change', handleDisplayChange);
+    overlayMedia.addEventListener?.('change', handleDisplayChange);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('pwa-prompt-ready', handlePromptReady);
       window.removeEventListener('appinstalled', handleAppInstalled);
       window.removeEventListener('pwa-installed', handleAppInstalled);
-      media.removeEventListener?.('change', handleDisplayChange);
+      standaloneMedia.removeEventListener?.('change', handleDisplayChange);
+      overlayMedia.removeEventListener?.('change', handleDisplayChange);
     };
   }, []);
 
@@ -96,6 +105,7 @@ export function usePWAInstall() {
       deferredPrompt || (typeof window !== 'undefined' && window.deferredPrompt)
     ),
     isInstalled,
+    isStandalone,
     install,
   };
 }

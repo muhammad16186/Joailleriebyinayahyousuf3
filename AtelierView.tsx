@@ -15,8 +15,8 @@ import {
   FAQS,
   GEM_GALLERY,
   POLICIES,
-} from './catalog';
-import { FaqItem } from './types';
+} from '../data/catalog';
+import { FaqItem } from '../types';
 import { ProductImage } from './ProductImage';
 
 interface AtelierViewProps {

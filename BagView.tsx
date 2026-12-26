@@ -10,13 +10,13 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { BRAND_INFO, PRODUCTS } from './catalog';
-import { CartItem, PlacedOrder, WireOption } from './types';
+import { BRAND_INFO, PRODUCTS } from '../data/catalog';
+import { CartItem, PlacedOrder, WireOption } from '../types';
 import {
   calculateCartTotals,
   formatPKR,
   validatePromoCode,
-} from './bundles';
+} from '../utils/bundles';
 import { ProductImage } from './ProductImage';
 import { ReceiptCard } from './ReceiptCard';
 
@@ -448,7 +448,7 @@ export function BagView({
             Your bag is empty
           </h2>
           <p className="text-sm text-[#5A6D6A] mt-1.5">
-            Explore 44 handmade wire-wrapped earrings and rings — bundle any three Rs. 200 earrings for Rs. 500.
+            Explore {PRODUCTS.length} handmade earrings and rings — bundle any three Rs. 200 wire-wrapped earrings for Rs. 500.
           </p>
           <button
             type="button"
@@ -492,7 +492,7 @@ export function BagView({
   }
 
   return (
-    <div className="order-section grid lg:grid-cols-12 gap-6 items-start">
+    <div className="grid lg:grid-cols-12 gap-6 items-start">
       {/* Items & Order Summary Column */}
       <div className="lg:col-span-6 space-y-4">
         {/* Free shipping progress */}

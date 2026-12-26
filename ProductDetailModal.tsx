@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Heart, ShoppingBag, X } from 'lucide-react';
-import { Product, WireOption } from './types';
-import { formatPKR } from './bundles';
+import { Product, WireOption } from '../types';
+import { formatPKR } from '../utils/bundles';
 import { ProductImage } from './ProductImage';
 
 interface ProductDetailModalProps {
@@ -58,7 +58,7 @@ export function ProductDetailModal({
             <ProductImage
               src={product.image}
               alt={product.name}
-              className="w-full h-full object-cover"
+              className={`w-full h-full object-cover ${product.imagePosition ?? 'object-center'}`}
             />
             <button
               type="button"
@@ -74,8 +74,12 @@ export function ProductDetailModal({
             <div>
               <p className="text-xs text-[#667875]">
                 {product.collection}
-                <span aria-hidden="true"> · </span>
-                {product.category}
+                {product.category !== product.collection && (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    {product.category}
+                  </>
+                )}
               </p>
               <h2
                 id="pdp-title"
@@ -87,9 +91,11 @@ export function ProductDetailModal({
                 {formatPKR(product.price)}
               </p>
 
-              <p className="mt-3 text-sm text-[#4A5C59] leading-relaxed">
-                {product.description}
-              </p>
+              {product.description && (
+                <p className="mt-3 text-sm text-[#4A5C59] leading-relaxed">
+                  {product.description}
+                </p>
+              )}
 
               {product.bundleGroup && (
                 <p className="mt-3 text-xs text-[#7E5F26] bg-[#FBF6EC] rounded-xl px-3 py-2 leading-relaxed">

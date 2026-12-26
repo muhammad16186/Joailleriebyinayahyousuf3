@@ -1,5 +1,5 @@
-import { BRAND_INFO, PRODUCTS } from './catalog';
-import type { CartItem } from './types';
+import { BRAND_INFO, PRODUCTS } from '../data/catalog';
+import type { CartItem } from '../types';
 
 export interface CartTotals {
   itemCount: number;
@@ -57,6 +57,17 @@ const VALID_PROMO_RULES: readonly PromoRule[] = [
     dateError: 'This promo code is valid from December 20 to December 31, 2026.',
     expiredError: 'Sorry, this promo code expired on December 31, 2026.',
   },
+  {
+    code: 'INAYAH27',
+    displayName: 'INAYAH27',
+    percent: 10,
+    year: 2027,
+    month: 1,
+    startDay: 1,
+    endDay: 1,
+    dateError: 'This promo code is only valid on January 1, 2027.',
+    expiredError: 'Sorry, this promo code expired on January 1, 2027.',
+  },
 ];
 
 export function sanitizePromoCode(raw: string): string {
@@ -64,7 +75,7 @@ export function sanitizePromoCode(raw: string): string {
 }
 
 /** Returns current calendar date parts (year, month 1-12, day 1-31) in Pakistan time (Asia/Karachi). */
-function getStoreDateParts(now = new Date()): {
+export function getStoreDateParts(now = new Date()): {
   year: number;
   month: number;
   day: number;
@@ -82,10 +93,17 @@ function getStoreDateParts(now = new Date()): {
   return { year, month, day };
 }
 
+/** Returns true strictly on 1 January 2027 in Pakistan Standard Time (Asia/Karachi). */
+export function isNewYearSaleDatePKT(now = new Date()): boolean {
+  const today = getStoreDateParts(now);
+  return today.year === 2027 && today.month === 1 && today.day === 1;
+}
+
 /**
- * Strictly validates promo codes against the two official Joaillerie codes:
+ * Strictly validates promo codes against the official Joaillerie codes:
  * - QUAID25: 25% off, only on December 25, 2026
  * - INAYAH20: 20% off, December 20 to December 31, 2026
+ * - INAYAH27: 10% off, only on January 1, 2027 (PKT)
  */
 export function validatePromoCode(
   rawCode: string,

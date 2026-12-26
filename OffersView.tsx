@@ -1,7 +1,7 @@
 import { ArrowRight, ExternalLink, Gift, Package, Truck } from 'lucide-react';
-import { BRAND_INFO, OFFERS, PRODUCTS } from './catalog';
-import { ProductCategory } from './types';
-import { formatPKR } from './bundles';
+import { BRAND_INFO, OFFERS, PRODUCTS } from '../data/catalog';
+import { ProductCategory } from '../types';
+import { formatPKR } from '../utils/bundles';
 import { ProductImage } from './ProductImage';
 
 interface OffersViewProps {

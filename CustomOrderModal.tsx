@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, MessageCircle, X } from 'lucide-react';
-import { BRAND_INFO } from './catalog';
-import { WireOption } from './types';
+import { BRAND_INFO } from '../data/catalog';
+import { WireOption } from '../types';
 
 interface CustomOrderModalProps {
   open: boolean;
