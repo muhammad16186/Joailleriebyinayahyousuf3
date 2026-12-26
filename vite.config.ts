@@ -10,7 +10,6 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig(() => {
   return {
-    base: '/Joailleriebyinayahyousuf3/',
     plugins: [
       react(),
       tailwindcss(),
