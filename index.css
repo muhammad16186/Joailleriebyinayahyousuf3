@@ -53,6 +53,15 @@
   box-sizing: border-box;
 }
 
+.order-section {
+  width: 100%;
+  min-width: 0;
+}
+
+.order-section.grid > * {
+  min-width: 0;
+}
+
 .order-section,
 .order-section div,
 .order-section form,
@@ -61,6 +70,12 @@
 .order-section textarea,
 .order-section button {
   max-width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .order-section.grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 767px) {
